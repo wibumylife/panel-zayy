@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1216">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Panel Utama Zayy: profil, Tabungan Kelas, Rekap Check Nilai, dan Undian Nama.">
+  <title>Panel Zayy</title>
+  <style>
+    :root {
+      --bg: #0c1216;
+      --surface: #141d23;
+      --surface-hover: #18242b;
+      --line: #24333b;
+      --text: #e9f1f5;
+      --text-dim: #93a6af;
+      --mint: #5ee2b0;
+      --amber: #f6b73c;
+      --blue: #6cb2f6;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .glow {
+      position: fixed;
+      top: -240px;
+      left: 50%;
+      width: min(140vw, 720px);
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(94, 226, 176, 0.13), transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+      align-content: start;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* kepala halaman */
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0c1216;
+      background: var(--mint);
+      flex: 0 0 auto;
+    }
+
+    .head-text {
+      min-width: 0;
+    }
+
+    .head-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .head-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* jam dan tanggal berjalan */
+    .clock {
+      margin-left: auto;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .clock .time {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .clock .sec {
+      color: var(--mint);
+    }
+
+    .clock .date {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-dim);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 6.2vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      max-width: 18ch;
+    }
+
+    h1 span {
+      color: var(--mint);
+    }
+
+    .lede {
+      margin: 0;
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      color: var(--text-dim);
+      max-width: 38ch;
+    }
+
+    /* kartu profil */
+    .profile {
+      display: block;
+      padding: 18px;
+      border: 1px solid #2a4a44;
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(94, 226, 176, 0.10), rgba(246, 183, 60, 0.06)),
+        var(--surface);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .profile:hover,
+    .profile:focus-visible {
+      border-color: var(--mint);
+      background:
+        linear-gradient(135deg, rgba(94, 226, 176, 0.16), rgba(246, 183, 60, 0.08)),
+        var(--surface-hover);
+    }
+
+    .profile:focus-visible,
+    .row:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 3px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0c1216;
+      background: linear-gradient(140deg, var(--mint), var(--amber));
+      object-fit: cover;
+    }
+
+    .profile-name {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-name strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-name span {
+      display: block;
+      font-size: 12.5px;
+      color: #a9c2bc;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0c1216;
+      background: var(--mint);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .profile-desc {
+      display: block;
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: #b7cec9;
+    }
+
+    .profile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(94, 226, 176, 0.16);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--mint);
+    }
+
+    /* kartu info, hanya di layar lebar */
+    .about {
+      display: none;
+      margin-top: 26px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .about p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-dim);
+    }
+
+    .about .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .about .tags span {
+      padding: 4px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .about .tags span:first-child {
+      color: var(--mint);
+      border-color: #2a4a44;
+    }
+
+    /* bagian label */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 26px 0 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* daftar aplikasi */
+    .menu {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      min-height: 68px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .row:hover,
+    .row:focus-visible {
+      border-color: #3a545e;
+      background: var(--surface-hover);
+    }
+
+    .row-icon {
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .row-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .row-mint .row-icon {
+      color: var(--mint);
+    }
+
+    .row-amber .row-icon {
+      color: var(--amber);
+    }
+
+    .row-blue .row-icon {
+      color: var(--blue);
+    }
+
+    .row-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-text strong {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: clamp(13.5px, 4.3vw, 15.5px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .row-text > span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-dim);
+      overflow-wrap: break-word;
+    }
+
+    .chevron {
+      flex: 0 0 auto;
+      font-size: 16px;
+      color: #647982;
+    }
+
+    /* footer */
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: #5f727a;
+    }
+
+    /* layar sedang: beri ruang lebih lega */
+    @media (min-width: 640px) {
+      .shell {
+        padding: 32px 28px 36px;
+        gap: 28px;
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .row {
+        height: 100%;
+        align-items: flex-start;
+        padding: 16px;
+      }
+
+      .chevron {
+        align-self: center;
+      }
+    }
+
+    /* desktop: teks kiri, daftar kanan */
+    @media (min-width: 900px) {
+      .shell {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: start;
+        gap: 56px;
+        padding: 64px 36px 40px;
+      }
+
+      .intro {
+        position: sticky;
+        top: 64px;
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100dvh - 128px);
+      }
+
+      .intro .foot {
+        margin-top: auto;
+      }
+
+      .head {
+        margin-bottom: 36px;
+      }
+
+      .about {
+        display: block;
+      }
+
+      .menu {
+        grid-template-columns: 1fr;
+      }
+
+      .row {
+        align-items: center;
+        padding: 16px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="intro">
+      <div class="head">
+        <div class="mark" aria-hidden="true">PZ</div>
+        <div class="head-text">
+          <strong>Panel Zayy</strong>
+          <span>Profil dan aplikasi</span>
+        </div>
+        <div class="clock" id="clock" role="timer" aria-label="Jam dan tanggal sekarang">
+          <span class="time">00:00:00</span>
+          <span class="date">-</span>
+        </div>
+      </div>
+
+      <h1>Semua yang bisa saya <span>bagikan</span>, ada di sini.</h1>
+      <p class="lede">Tentang saya, ditambah aplikasi yang saya buat dan pakai sehari-hari. Tinggal pilih, langsung terbuka di tab baru.</p>
+
+      <div class="about">
+        <p>Panel ini tempat saya menaruh alat yang benar-benar saya pakai: mencatat tabungan kelas, merekap nilai, dan mengundi nama. Semua dibuka langsung dari browser, tidak perlu instal, dan boleh dipakai siapa saja yang butuh.</p>
+        <div class="tags">
+          <span>Dibuat dengan AI</span>
+          <span>Bisa dari HP</span>
+          <span>Terbuka untuk semua</span>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span>Panel Utama</span>
+        <span>1 profil &middot; 3 aplikasi</span>
+      </div>
+    </header>
+
+    <main>
+      <a class="profile" href="https://profilezayy.my.id/" target="_blank" rel="noopener noreferrer">
+        <span class="profile-top">
+          <img class="avatar" src="logo-profil.png" alt="" width="44" height="44">
+          <span class="profile-name">
+            <strong>Profil Saya</strong>
+            <span>profilezayy.my.id</span>
+          </span>
+          <span class="badge">Utama</span>
+        </span>
+        <span class="profile-desc">Latar belakang, karya yang sedang saya kerjakan, dan cara menghubungi saya.</span>
+        <span class="profile-foot">
+          <span>Lihat profil</span>
+          <span aria-hidden="true">&nearr;</span>
+        </span>
+      </a>
+
+      <p class="section-label">Aplikasi</p>
+
+      <nav aria-label="Daftar aplikasi">
+        <ul class="menu">
+          <li>
+            <a class="row row-mint" href="https://tabungankelas.my.id" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 16.5v-8Z"/>
+                  <path d="M3 9h18"/>
+                  <circle cx="16.5" cy="13.5" r="1.1"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Tabungan Kelas</strong>
+                <span>Mencatat setoran dan saldo tabungan siswa</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li>
+            <a class="row row-amber" href="https://rekapchecknilaismkpa.vercel.app" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9L20 9.5v9A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-13Z"/>
+                  <path d="M14 4v6h6"/>
+                  <path d="M8 15l2 2 4-4"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Rekap Check Nilai</strong>
+                <span>Merekap nilai dan memeriksa hasil belajar siswa</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li>
+            <a class="row row-blue" href="https://undian-nama.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v10a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 17V7A2.5 2.5 0 0 1 5 4.5Z"/>
+                  <circle cx="8.2" cy="8.7" r="1.2" fill="currentColor" stroke="none"/>
+                  <circle cx="15.8" cy="8.7" r="1.2" fill="currentColor" stroke="none"/>
+                  <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+                  <circle cx="8.2" cy="15.3" r="1.2" fill="currentColor" stroke="none"/>
+                  <circle cx="15.8" cy="15.3" r="1.2" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Undian Nama</strong>
+                <span>Mengocok nama acak dan membagi kelompok belajar</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var el = document.getElementById("clock");
+      if (!el) return;
+
+      var HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      var BULAN = [
+        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+        "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
+      ];
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function tick() {
+        var d = new Date();
+        var jam =
+          pad(d.getHours()) +
+          ":" +
+          pad(d.getMinutes()) +
+          '<span class="sec">:' +
+          pad(d.getSeconds()) +
+          "</span>";
+        var tanggal =
+          HARI[d.getDay()] +
+          ", " +
+          d.getDate() +
+          " " +
+          BULAN[d.getMonth()] +
+          " " +
+          d.getFullYear();
+
+        el.innerHTML =
+          '<span class="time">' +
+          jam +
+          '</span><span class="date">' +
+          tanggal +
+          "</span>";
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>
