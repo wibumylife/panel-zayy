@@ -7,7 +7,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="description" content="Panel Utama Zayy: profil, Tabungan Kelas, Rekap Check Nilai, dan Undian Nama.">
+  <meta name="description" content="Panel Utama Zayy: profil, Tabungan Kelas, Rekap Check Nilai, Undian Nama, Kalender, dan download APK Panel Zayy untuk Android.">
   <title>Panel Zayy</title>
   <style>
     :root {
@@ -20,6 +20,7 @@
       --mint: #5ee2b0;
       --amber: #f6b73c;
       --blue: #6cb2f6;
+      --violet: #a78bfa;
     }
 
     *,
@@ -190,7 +191,8 @@
     }
 
     .profile:focus-visible,
-    .row:focus-visible {
+    .row:focus-visible,
+    .download:focus-visible {
       outline: 2px solid var(--mint);
       outline-offset: 3px;
     }
@@ -388,6 +390,10 @@
       color: var(--blue);
     }
 
+    .row-violet .row-icon {
+      color: var(--violet);
+    }
+
     .row-text {
       flex: 1;
       min-width: 0;
@@ -416,6 +422,85 @@
       flex: 0 0 auto;
       font-size: 16px;
       color: #647982;
+    }
+
+    /* kartu download aplikasi Android */
+    .download {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid #2a4a44;
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(94, 226, 176, 0.10), rgba(108, 178, 246, 0.06)),
+        var(--surface);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .download:hover,
+    .download:focus-visible {
+      border-color: var(--mint);
+      background:
+        linear-gradient(135deg, rgba(94, 226, 176, 0.16), rgba(108, 178, 246, 0.08)),
+        var(--surface-hover);
+    }
+
+    .download-icon {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--mint);
+      background: rgba(94, 226, 176, 0.12);
+    }
+
+    .download-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .download-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .download-text strong {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .download-text span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-dim);
+      overflow-wrap: break-word;
+    }
+
+    .download-cta {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: #0c1216;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     /* footer */
@@ -522,7 +607,7 @@
       <p class="lede">Tentang saya, ditambah aplikasi yang saya buat dan pakai sehari-hari. Tinggal pilih, langsung terbuka di tab baru.</p>
 
       <div class="about">
-        <p>Panel ini tempat saya menaruh alat yang benar-benar saya pakai: mencatat tabungan kelas, merekap nilai, dan mengundi nama. Semua dibuka langsung dari browser, tidak perlu instal, dan boleh dipakai siapa saja yang butuh.</p>
+        <p>Panel ini tempat saya menaruh alat yang benar-benar saya pakai: mencatat tabungan kelas, merekap nilai, mengundi nama, dan melihat kalender hari libur. Bisa dibuka langsung dari browser, dan Panel Zayy juga tersedia sebagai aplikasi Android.</p>
         <div class="tags">
           <span>Dibuat dengan AI</span>
           <span>Bisa dari HP</span>
@@ -532,7 +617,7 @@
 
       <div class="foot">
         <span>Panel Utama</span>
-        <span>1 profil &middot; 3 aplikasi</span>
+        <span>1 profil &middot; 4 aplikasi &middot; 1 APK</span>
       </div>
     </header>
 
@@ -608,8 +693,42 @@
               <span class="chevron" aria-hidden="true">&rsaquo;</span>
             </a>
           </li>
+          <li>
+            <a class="row row-violet" href="https://kalender-eta-three.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
+                  <path d="M3.5 9.5h17"/>
+                  <path d="M8 3.5v3M16 3.5v3"/>
+                  <path d="M8 13.5h2M14 13.5h2M8 17h2"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Kalender</strong>
+                <span>Hari libur nasional, cuti bersama, dan hari penting</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
         </ul>
       </nav>
+
+      <p class="section-label">Download Aplikasi</p>
+
+      <a class="download" href="Panel-Zayy.apk" download="Panel-Zayy.apk" type="application/vnd.android.package-archive">
+        <span class="download-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3.5v11"/>
+            <path d="M7.5 10.5 12 15l4.5-4.5"/>
+            <path d="M4.5 17.5v1.5A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-1.5"/>
+          </svg>
+        </span>
+        <span class="download-text">
+          <strong>Panel Zayy</strong>
+          <span>Aplikasi Android (APK)</span>
+        </span>
+        <span class="download-cta">Unduh</span>
+      </a>
     </main>
   </div>
 
