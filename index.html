@@ -45,6 +45,16 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+      -webkit-touch-callout: none;
     }
 
     .glow {
@@ -57,6 +67,34 @@
       background: radial-gradient(circle, rgba(94, 226, 176, 0.13), transparent 65%);
       pointer-events: none;
       z-index: 0;
+      will-change: transform;
+      animation: glowDrift 14s ease-in-out infinite alternate;
+    }
+
+    .glow::before,
+    .glow::after {
+      content: "";
+      position: absolute;
+      width: 46%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .glow::before {
+      left: -10%;
+      top: 34%;
+      background: radial-gradient(circle, rgba(108, 178, 246, 0.38), transparent 68%);
+      animation: blobA 13s ease-in-out infinite alternate;
+    }
+
+    .glow::after {
+      right: -8%;
+      top: 18%;
+      background: radial-gradient(circle, rgba(94, 226, 176, 0.28), transparent 68%);
+      animation: blobB 16s ease-in-out infinite alternate;
     }
 
     .shell {
@@ -161,6 +199,12 @@
 
     h1 span {
       color: var(--mint);
+      background: linear-gradient(100deg, var(--mint), #a8ffe0 35%, var(--blue) 65%, var(--mint));
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textFlow 6s linear infinite;
     }
 
     .lede {
@@ -181,7 +225,7 @@
         var(--surface);
       color: inherit;
       text-decoration: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
     }
 
     .profile:hover,
@@ -190,6 +234,12 @@
       background:
         linear-gradient(135deg, rgba(94, 226, 176, 0.16), rgba(246, 183, 60, 0.08)),
         var(--surface-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(94, 226, 176, 0.12);
+    }
+
+    .profile:active {
+      transform: translateY(-1px) scale(0.99);
     }
 
     .profile:focus-visible,
@@ -250,6 +300,8 @@
       background: var(--mint);
       padding: 4px 9px;
       border-radius: 6px;
+      box-shadow: 0 0 0 0 rgba(94, 226, 176, 0.45);
+      animation: badgePulse 2.8s ease-in-out infinite;
     }
 
     .profile-desc {
@@ -328,6 +380,8 @@
       flex: 1;
       height: 1px;
       background: var(--line);
+      transform-origin: left center;
+      animation: lineGrow 0.9s 0.25s both cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
     /* daftar aplikasi */
@@ -351,13 +405,19 @@
       background: var(--surface);
       color: inherit;
       text-decoration: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
     }
 
     .row:hover,
     .row:focus-visible {
       border-color: #3a545e;
       background: var(--surface-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .row:active {
+      transform: translateY(0) scale(0.99);
     }
 
     .row-icon {
@@ -368,6 +428,13 @@
       display: grid;
       place-items: center;
       background: rgba(255, 255, 255, 0.05);
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s ease;
+    }
+
+    .row:hover .row-icon,
+    .row:focus-visible .row-icon {
+      transform: scale(1.1) rotate(-4deg);
+      background: rgba(255, 255, 255, 0.09);
     }
 
     .row-icon svg {
@@ -432,6 +499,13 @@
       flex: 0 0 auto;
       font-size: 16px;
       color: #647982;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .row:hover .chevron,
+    .row:focus-visible .chevron {
+      transform: translateX(4px);
+      color: var(--mint);
     }
 
     /* kartu download aplikasi Android */
@@ -448,7 +522,7 @@
         var(--surface);
       color: inherit;
       text-decoration: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
     }
 
     .download:hover,
@@ -457,6 +531,17 @@
       background:
         linear-gradient(135deg, rgba(94, 226, 176, 0.16), rgba(108, 178, 246, 0.08)),
         var(--surface-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(94, 226, 176, 0.12);
+    }
+
+    .download:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .download:hover .download-icon,
+    .download:focus-visible .download-icon {
+      animation: iconBob 0.8s ease-in-out infinite alternate;
     }
 
     .download-icon {
@@ -511,6 +596,14 @@
       font-weight: 800;
       letter-spacing: 0.02em;
       white-space: nowrap;
+      transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .download:hover .download-cta,
+    .download:focus-visible .download-cta {
+      transform: scale(1.05);
+      filter: brightness(1.08);
+      box-shadow: 0 0 18px rgba(94, 226, 176, 0.35);
     }
 
     /* footer */
@@ -524,6 +617,65 @@
       border-top: 1px solid var(--line);
       font-size: 11.5px;
       color: #5f727a;
+    }
+
+    /* animasi masuk bertahap */
+    .intro > *,
+    main > * {
+      animation: riseIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+
+    .intro > :nth-child(1) { animation-delay: 0.04s; }
+    .intro > :nth-child(2) { animation-delay: 0.11s; }
+    .intro > :nth-child(3) { animation-delay: 0.18s; }
+    .intro > :nth-child(4) { animation-delay: 0.25s; }
+    .intro > :nth-child(5) { animation-delay: 0.32s; }
+
+    main > :nth-child(1) { animation-delay: 0.16s; }
+    main > :nth-child(2) { animation-delay: 0.23s; }
+    main > :nth-child(3) { animation-delay: 0.30s; }
+    main > :nth-child(4) { animation-delay: 0.37s; }
+    main > :nth-child(5) { animation-delay: 0.44s; }
+    main > :nth-child(6) { animation-delay: 0.50s; }
+    main > :nth-child(7) { animation-delay: 0.56s; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glowDrift {
+      from { transform: translateX(-50%) translateY(0) scale(1); }
+      to   { transform: translateX(-50%) translateY(26px) scale(1.06); }
+    }
+
+    @keyframes blobA {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(18%, 12%, 0) scale(1.18); }
+    }
+
+    @keyframes blobB {
+      from { transform: translate3d(0, 0, 0) scale(1.08); }
+      to   { transform: translate3d(-16%, -10%, 0) scale(0.92); }
+    }
+
+    @keyframes textFlow {
+      to { background-position: 220% 0; }
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(94, 226, 176, 0.35); }
+      50%      { box-shadow: 0 0 0 5px rgba(94, 226, 176, 0); }
+    }
+
+    @keyframes iconBob {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-3px); }
+    }
+
+    @keyframes lineGrow {
+      from { transform: scaleX(0); opacity: 0.2; }
+      to   { transform: scaleX(1); opacity: 1; }
     }
 
     /* layar sedang: beri ruang lebih lega */
@@ -590,8 +742,11 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * {
+      *,
+      *::before,
+      *::after {
         transition: none !important;
+        animation: none !important;
       }
     }
   </style>
@@ -646,6 +801,23 @@
           <span>Lihat profil</span>
           <span aria-hidden="true">&nearr;</span>
         </span>
+      </a>
+
+      <p class="section-label">Download Aplikasi</p>
+
+      <a class="download" href="Panel-Zayy.apk" download="Panel-Zayy.apk" type="application/vnd.android.package-archive">
+        <span class="download-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3.5v11"/>
+            <path d="M7.5 10.5 12 15l4.5-4.5"/>
+            <path d="M4.5 17.5v1.5A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-1.5"/>
+          </svg>
+        </span>
+        <span class="download-text">
+          <strong>Panel Zayy</strong>
+          <span>Aplikasi Android (APK)</span>
+        </span>
+        <span class="download-cta">Unduh</span>
       </a>
 
       <p class="section-label">Aplikasi</p>
@@ -722,23 +894,6 @@
           </li>
         </ul>
       </nav>
-
-      <p class="section-label">Download Aplikasi</p>
-
-      <a class="download" href="Panel-Zayy.apk" download="Panel-Zayy.apk" type="application/vnd.android.package-archive">
-        <span class="download-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <path d="M12 3.5v11"/>
-            <path d="M7.5 10.5 12 15l4.5-4.5"/>
-            <path d="M4.5 17.5v1.5A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-1.5"/>
-          </svg>
-        </span>
-        <span class="download-text">
-          <strong>Panel Zayy</strong>
-          <span>Aplikasi Android (APK)</span>
-        </span>
-        <span class="download-cta">Unduh</span>
-      </a>
 
       <p class="section-label">Dukung Saya</p>
 
@@ -822,6 +977,37 @@
 
       tick();
       setInterval(tick, 1000);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      function block(e) {
+        e.preventDefault();
+        return false;
+      }
+
+      ["copy", "cut", "contextmenu", "selectstart", "dragstart", "mousedown"].forEach(function (name) {
+        document.addEventListener(name, function (e) {
+          if (name === "mousedown" && e.button !== 2) return;
+          block(e);
+        }, { capture: true, passive: false });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var mod = e.ctrlKey || e.metaKey;
+        var key = (e.key || "").toLowerCase();
+
+        if (mod && ["c", "x", "a", "s", "u", "p"].indexOf(key) !== -1) {
+          e.preventDefault();
+          return false;
+        }
+
+        if (e.key === "F12" || (mod && e.shiftKey && ["i", "j", "c"].indexOf(key) !== -1)) {
+          e.preventDefault();
+          return false;
+        }
+      }, { capture: true });
     })();
   </script>
 </body>
