@@ -25,6 +25,7 @@ Format tanggal: DD MMM YYYY (WIB).
 - Tag di kartu perkenalan dirapatkan agar muat satu baris.
 
 ### Diperbaiki
+- Warna biru saat tombol **Changelog** diklik dihilangkan: `-webkit-tap-highlight-color: transparent`, ikon pop-up Changelog diubah dari biru ke mint, focus ring/outline biru pada dialog, tombol tutup, dan tautan riwayat dihapus, serta warna seleksi teks diganti mint.
 - Kartu Dukung Saya menyempit di layar ≥640px karena aturan lebar tile `.menu li` dari media query ikut mengenainya.
 - Halaman melebar dan terpotong di layar sempit karena deretan tile aplikasi memaksa lebar minimum; grid diubah ke `minmax(0, 1fr)` dengan `min-width: 0` pada kontainer.
 - Jarak judul–deskripsi di kartu Dukung Saya terlalu jauh karena mewarisi `min-height` dari tile dock.
