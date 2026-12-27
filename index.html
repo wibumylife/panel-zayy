@@ -1001,9 +1001,44 @@
     }
 
     .changelog-body {
-      padding: 2px 16px 16px;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 2px 16px 12px;
       overflow-y: auto;
       overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #2b3d46 transparent;
+    }
+
+    .changelog-body::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .changelog-body::-webkit-scrollbar-thumb {
+      background: #2b3d46;
+      border-radius: 999px;
+    }
+
+    .changelog-foot {
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      line-height: 1.4;
+      color: #647982;
+    }
+
+    .changelog-foot a {
+      color: var(--mint);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .changelog-foot a:hover,
+    .changelog-foot a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     .changelog-group {
@@ -1537,7 +1572,7 @@
           <li>Menu Aplikasi jadi kartu horizontal ramping dan nama selalu satu baris.</li>
           <li>Dukung Saya dirapikan, panah diganti ikon kanan-atas di dalam lingkaran.</li>
           <li>Perbaikan tampilan responsif di HP dan layar sempit.</li>
-          <li>Changelog dipindah ke tombol di footer (pop-up), halaman tetap ringkas.</li>
+          <li>Changelog dibuka lewat tombol di footer; pop-up dibatasi 3 pembaruan terbaru dan isinya bisa digulir.</li>
         </ul>
       </div>
       <div class="changelog-group">
@@ -1554,6 +1589,7 @@
         </ul>
       </div>
     </div>
+    <p class="changelog-foot">Menampilkan 3 pembaruan terbaru &middot; <a href="CHANGELOG.md" target="_blank" rel="noopener noreferrer">riwayat lengkap</a></p>
   </dialog>
 
   <script>
