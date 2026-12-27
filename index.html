@@ -1409,6 +1409,69 @@
       outline: none;
     }
 
+    /* kontak kendala */
+    .help-note {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .help-note:hover {
+      border-color: #3a545e;
+      background: var(--surface-hover);
+    }
+
+    .help-icon {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: var(--mint);
+      background: linear-gradient(145deg, rgba(94, 226, 176, 0.2), rgba(94, 226, 176, 0.06));
+    }
+
+    .help-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .help-text {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-dim);
+      overflow-wrap: break-word;
+    }
+
+    .help-text a {
+      color: var(--mint);
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .help-text a:hover,
+    .help-text a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      outline: none;
+    }
+
     /* footer */
     .foot {
       display: flex;
@@ -1903,6 +1966,15 @@
         </ul>
       </nav>
 
+      <div class="help-note">
+        <span class="help-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 5.5h4l1.7 4-2.1 1.5a11 11 0 0 0 4.4 4.4l1.5-2.1 4 1.7v4a1.5 1.5 0 0 1-1.6 1.5C10.5 20 4 13.5 3.5 7.1A1.5 1.5 0 0 1 5 5.5Z"/>
+          </svg>
+        </span>
+        <p class="help-text">Jika ada kendala, <a href="https://wa.me/6281360624398?text=Halo%2C%20saya%20ada%20kendala%20di%20Panel%20Zayy" target="_blank" rel="noopener noreferrer">hubungi saya lewat WhatsApp</a></p>
+      </div>
+
     </main>
   </div>
 
@@ -1935,6 +2007,7 @@
           <li>Indikator dot halaman Menu Aplikasi dibatasi maksimal 3 dot.</li>
           <li>Dot halaman aktif kini punya animasi zoom in/out (membesar-mengecil halus) dan dot lain ikut membesar saat disentuh.</li>
           <li>Warna biru saat Changelog diklik dihilangkan: tap highlight transparan, ikon Changelog kini mint, dan focus ring biru dihapus.</li>
+          <li>Ditambahkan kartu kontak: jika ada kendala, hubungi saya lewat WhatsApp.</li>
           <li>Menu Aplikasi: kartu dengan keterangan tampil, 4 kartu per layar di layar lebar (2 di HP), bisa digeser ke samping dengan indikator dot halaman.</li>
         </ul>
       </div>
