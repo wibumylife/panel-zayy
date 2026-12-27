@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1216">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="description" content="Panel Utama Zayy: profil, Tabungan Kelas, Rekap Check Nilai, Undian Nama, Kalender, Kompres Foto & Video, download APK Panel Zayy untuk Android, serta tautan dukungan Ko-fi dan Saweria.">
+  <title>Panel Zayy</title>
+  <style>
+    :root {
+      --bg: #0c1216;
+      --surface: #141d23;
+      --surface-hover: #18242b;
+      --line: #24333b;
+      --text: #e9f1f5;
+      --text-dim: #93a6af;
+      --mint: #5ee2b0;
+      --amber: #f6b73c;
+      --blue: #6cb2f6;
+      --violet: #a78bfa;
+      --pink: #f472b6;
+      --coral: #ff7b72;
+      --orange: #ffa94d;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+      -webkit-touch-callout: none;
+    }
+
+    .glow {
+      position: fixed;
+      top: -240px;
+      left: 50%;
+      width: min(140vw, 720px);
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(94, 226, 176, 0.13), transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+      animation: glowDrift 14s ease-in-out infinite alternate;
+    }
+
+    .glow::before,
+    .glow::after {
+      content: "";
+      position: absolute;
+      width: 46%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: blur(28px);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .glow::before {
+      left: -10%;
+      top: 34%;
+      background: radial-gradient(circle, rgba(108, 178, 246, 0.38), transparent 68%);
+      animation: blobA 13s ease-in-out infinite alternate;
+    }
+
+    .glow::after {
+      right: -8%;
+      top: 18%;
+      background: radial-gradient(circle, rgba(94, 226, 176, 0.28), transparent 68%);
+      animation: blobB 16s ease-in-out infinite alternate;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 22px;
+      align-content: start;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .intro,
+    main {
+      min-width: 0;
+    }
+
+    main nav {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* kepala halaman */
+    .head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0c1216;
+      background: var(--mint);
+      flex: 0 0 auto;
+    }
+
+    .head-text {
+      min-width: 0;
+    }
+
+    .head-text strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .head-text span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    /* jam dan tanggal berjalan */
+    .clock {
+      margin-left: auto;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .clock .time {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .clock .sec {
+      color: var(--mint);
+    }
+
+    .clock .date {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text-dim);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 6.2vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      max-width: 18ch;
+    }
+
+    h1 span {
+      color: var(--mint);
+      background: linear-gradient(100deg, var(--mint), #a8ffe0 35%, var(--blue) 65%, var(--mint));
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textFlow 6s linear infinite;
+    }
+
+    .lede {
+      margin: 0;
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      color: var(--text-dim);
+      max-width: 46ch;
+    }
+
+    /* kartu profil */
+    .profile {
+      display: block;
+      padding: 18px;
+      border: 1px solid #2a4a44;
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(94, 226, 176, 0.10), rgba(246, 183, 60, 0.06)),
+        var(--surface);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+    }
+
+    .profile:hover,
+    .profile:focus-visible {
+      border-color: var(--mint);
+      background:
+        linear-gradient(135deg, rgba(94, 226, 176, 0.16), rgba(246, 183, 60, 0.08)),
+        var(--surface-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(94, 226, 176, 0.12);
+    }
+
+    .profile:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .profile:focus-visible,
+    .row:focus-visible,
+    .download:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 3px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0c1216;
+      background: linear-gradient(140deg, var(--mint), var(--amber));
+      object-fit: cover;
+    }
+
+    .profile-name {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .profile-name strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .profile-name span {
+      display: block;
+      font-size: 12.5px;
+      color: #a9c2bc;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0c1216;
+      background: var(--mint);
+      padding: 4px 9px;
+      border-radius: 6px;
+      box-shadow: 0 0 0 0 rgba(94, 226, 176, 0.45);
+      animation: badgePulse 2.8s ease-in-out infinite;
+    }
+
+    .profile-desc {
+      display: block;
+      margin: 14px 0 0;
+      font-size: 13px;
+      color: #b7cec9;
+    }
+
+    .profile-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(94, 226, 176, 0.16);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--mint);
+    }
+
+    /* kartu info: responsif di semua ukuran layar */
+    .about {
+      margin-top: clamp(18px, 3vw, 28px);
+      padding: clamp(14px, 1.8vw, 20px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .about p {
+      margin: 0;
+      font-size: clamp(12.5px, calc(9px + 1.1vw), 14px);
+      line-height: 1.7;
+      color: var(--text-dim);
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+
+    .about .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(5px, 0.9vw, 7px);
+      margin-top: clamp(12px, 2vw, 16px);
+    }
+
+    .about .tags span {
+      padding: clamp(3px, 0.55vw, 4px) clamp(8px, 1.2vw, 10px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: clamp(10px, calc(6.5px + 0.9vw), 11px);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-dim);
+    }
+
+    .about .tags span:first-child {
+      color: var(--mint);
+      border-color: #2a4a44;
+    }
+
+    /* bagian label */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .section-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+      transform-origin: left center;
+      animation: lineGrow 0.9s 0.25s both cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    /* daftar aplikasi — strip kartu horizontal ramping */
+    .menu {
+      list-style: none;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      margin: -2px -4px 0;
+      padding: 6px 4px 10px;
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x proximity;
+      scroll-padding-left: 4px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .menu::-webkit-scrollbar {
+      display: none;
+    }
+
+    .menu li {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: 156px;
+      scroll-snap-align: start;
+    }
+
+    .row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      height: 100%;
+      min-height: 64px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: inherit;
+      text-align: left;
+      text-decoration: none;
+      transition: border-color 0.22s ease, background-color 0.22s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease;
+    }
+
+    .row:hover,
+    .row:focus-visible {
+      border-color: #3a545e;
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.24);
+    }
+
+    .row:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .row:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 1px;
+    }
+
+    .row-icon {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.05);
+      transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+    }
+
+    .row:hover .row-icon,
+    .row:focus-visible .row-icon {
+      transform: scale(1.06);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .row-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .row-mint .row-icon {
+      color: var(--mint);
+      background: linear-gradient(145deg, rgba(94, 226, 176, 0.2), rgba(94, 226, 176, 0.06));
+    }
+
+    .row-amber .row-icon {
+      color: var(--amber);
+      background: linear-gradient(145deg, rgba(246, 183, 60, 0.2), rgba(246, 183, 60, 0.06));
+    }
+
+    .row-blue .row-icon {
+      color: var(--blue);
+      background: linear-gradient(145deg, rgba(108, 178, 246, 0.2), rgba(108, 178, 246, 0.06));
+    }
+
+    .row-violet .row-icon {
+      color: var(--violet);
+      background: linear-gradient(145deg, rgba(167, 139, 250, 0.2), rgba(167, 139, 250, 0.06));
+    }
+
+    .row-pink .row-icon {
+      color: var(--pink);
+      background: linear-gradient(145deg, rgba(244, 114, 182, 0.2), rgba(244, 114, 182, 0.06));
+    }
+
+    .row-coral .row-icon {
+      color: var(--coral);
+      background: linear-gradient(145deg, rgba(255, 123, 114, 0.2), rgba(255, 123, 114, 0.06));
+    }
+
+    .row-orange .row-icon {
+      color: var(--orange);
+      background: linear-gradient(145deg, rgba(255, 169, 77, 0.2), rgba(255, 169, 77, 0.06));
+    }
+
+    .row-text {
+      position: relative;
+      flex: 1;
+      width: auto;
+      min-width: 0;
+    }
+
+    .row-text strong {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      min-height: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .row-text strong .chip {
+      flex: 0 0 auto;
+      padding: 1px 6px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      font-size: 7.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .row-mint .chip {
+      color: #8feec7;
+      border-color: rgba(94, 226, 176, 0.32);
+      background: rgba(94, 226, 176, 0.09);
+    }
+
+    .row-amber .chip {
+      color: #ffd582;
+      border-color: rgba(246, 183, 60, 0.32);
+      background: rgba(246, 183, 60, 0.09);
+    }
+
+    .row-blue .chip {
+      color: #9ccaf9;
+      border-color: rgba(108, 178, 246, 0.32);
+      background: rgba(108, 178, 246, 0.09);
+    }
+
+    .row-violet .chip {
+      color: #c4b2ff;
+      border-color: rgba(167, 139, 250, 0.32);
+      background: rgba(167, 139, 250, 0.09);
+    }
+
+    .row-pink .chip {
+      color: #f9a8d4;
+      border-color: rgba(244, 114, 182, 0.32);
+      background: rgba(244, 114, 182, 0.09);
+    }
+
+    .row-text > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .chevron {
+      display: none;
+    }
+
+    .menu-dots[hidden] {
+      display: none;
+    }
+
+    .menu-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+      min-height: 8px;
+    }
+
+    .menu-dot {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #2f4450;
+      cursor: pointer;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .menu-dot:hover {
+      background: #4a6675;
+    }
+
+    .menu-dot.is-active {
+      width: 18px;
+      background: var(--mint);
+    }
+
+    .menu-dot:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 2px;
+    }
+
+    /* dukungan: kembali ke gaya kartu vertikal awal */
+    .menu.menu-support {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+
+    .menu.menu-support li {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+
+    .menu-support .row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 14px;
+      width: auto;
+      height: auto;
+      min-height: 68px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      text-align: left;
+      white-space: normal;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+    }
+
+    .menu-support .row:hover,
+    .menu-support .row:focus-visible {
+      border-color: #3a545e;
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .menu-support .row-coral:hover,
+    .menu-support .row-coral:focus-visible {
+      border-color: rgba(255, 123, 114, 0.45);
+    }
+
+    .menu-support .row-orange:hover,
+    .menu-support .row-orange:focus-visible {
+      border-color: rgba(255, 169, 77, 0.45);
+    }
+
+    .menu-support .row:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .menu-support .row:focus-visible {
+      outline: none;
+    }
+
+    .menu-support .row-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: none;
+    }
+
+    .menu-support .row-coral .row-icon {
+      background: linear-gradient(145deg, rgba(255, 123, 114, 0.2), rgba(255, 123, 114, 0.06));
+    }
+
+    .menu-support .row-orange .row-icon {
+      background: linear-gradient(145deg, rgba(255, 169, 77, 0.2), rgba(255, 169, 77, 0.06));
+    }
+
+    .menu-support .row:hover .row-icon,
+    .menu-support .row:focus-visible .row-icon {
+      transform: scale(1.07);
+      box-shadow: none;
+    }
+
+    .menu-support .row-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.7;
+    }
+
+    .menu-support .row-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .menu-support .row-text strong {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 7px;
+      row-gap: 4px;
+      min-height: 0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+      text-wrap: wrap;
+    }
+
+    .menu-support .row-text strong .chip {
+      padding: 2px 8px;
+      font-size: 9.5px;
+      line-height: 1.5;
+      letter-spacing: 0.06em;
+    }
+
+    .menu-support .row-text > span {
+      position: static;
+      display: block;
+      width: auto;
+      height: auto;
+      margin: 2px 0 0;
+      padding: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      border: 0;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-dim);
+      overflow-wrap: break-word;
+    }
+
+    .menu-support .chevron {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      align-self: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+      color: #7e939d;
+      transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .menu-support .chevron svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.25s ease;
+    }
+
+    .menu-support .row:hover .chevron,
+    .menu-support .row:focus-visible .chevron {
+      transform: translate(2px, -2px);
+      color: var(--mint);
+      border-color: #2a4a44;
+      background: rgba(94, 226, 176, 0.08);
+    }
+
+    .menu-support .row:hover .chevron svg,
+    .menu-support .row:focus-visible .chevron svg {
+      transform: scale(1.08);
+    }
+
+    /* kartu download aplikasi Android */
+    .download {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 16px;
+      padding: 16px;
+      border: 1px solid #2a4a44;
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(94, 226, 176, 0.10), rgba(108, 178, 246, 0.06)),
+        var(--surface);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+    }
+
+    .download:hover,
+    .download:focus-visible {
+      border-color: var(--mint);
+      background:
+        linear-gradient(135deg, rgba(94, 226, 176, 0.16), rgba(108, 178, 246, 0.08)),
+        var(--surface-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(94, 226, 176, 0.12);
+    }
+
+    .download:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .download:hover .download-icon,
+    .download:focus-visible .download-icon {
+      animation: iconBob 0.8s ease-in-out infinite alternate;
+    }
+
+    .download-icon {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--mint);
+      background: rgba(94, 226, 176, 0.12);
+    }
+
+    .download-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .download-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .download-text strong {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .download-text span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--text-dim);
+      overflow-wrap: break-word;
+    }
+
+    .download-cta {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: #0c1216;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .download:hover .download-cta,
+    .download:focus-visible .download-cta {
+      transform: scale(1.05);
+      filter: brightness(1.08);
+      box-shadow: 0 0 18px rgba(94, 226, 176, 0.35);
+    }
+
+    /* changelog (pop-up) */
+    .changelog-modal {
+      width: min(460px, calc(100vw - 32px));
+      max-height: min(72vh, 540px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    .changelog-modal[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .changelog-modal::backdrop {
+      background: rgba(4, 8, 10, 0.68);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .changelog-icon {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: var(--blue);
+      background: linear-gradient(145deg, rgba(108, 178, 246, 0.2), rgba(108, 178, 246, 0.06));
+    }
+
+    .changelog-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .changelog-title {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .changelog-title strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .changelog-title span {
+      display: block;
+      margin-top: 1px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-dim);
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+      color: #9fb1b9;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .modal-close:hover,
+    .modal-close:focus-visible {
+      background: var(--surface-hover);
+      border-color: #3a545e;
+      color: var(--text);
+      outline: none;
+    }
+
+    .changelog-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 2px 16px 12px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #2b3d46 transparent;
+    }
+
+    .changelog-body::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .changelog-body::-webkit-scrollbar-thumb {
+      background: #2b3d46;
+      border-radius: 999px;
+    }
+
+    .changelog-foot {
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 10px 16px 14px;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      line-height: 1.4;
+      color: #647982;
+    }
+
+    .changelog-foot a {
+      color: var(--mint);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .changelog-foot a:hover,
+    .changelog-foot a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .changelog-group {
+      margin-top: 12px;
+    }
+
+    .changelog-group h3 {
+      margin: 0 0 6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--mint);
+    }
+
+    .changelog-group ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .changelog-group li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-dim);
+    }
+
+    .changelog-group li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 0.55em;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #3d5561;
+    }
+
+    .foot-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .foot-link {
+      appearance: none;
+      border: 0;
+      padding: 0;
+      background: none;
+      color: var(--mint);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .foot-link:hover,
+    .foot-link:focus-visible {
+      opacity: 0.8;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      outline: none;
+    }
+
+    /* footer */
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 11.5px;
+      color: #5f727a;
+    }
+
+    /* animasi masuk bertahap */
+    .intro > *,
+    main > * {
+      animation: riseIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+    }
+
+    .intro > :nth-child(1) { animation-delay: 0.04s; }
+    .intro > :nth-child(2) { animation-delay: 0.11s; }
+    .intro > :nth-child(3) { animation-delay: 0.18s; }
+    .intro > :nth-child(4) { animation-delay: 0.25s; }
+    .intro > :nth-child(5) { animation-delay: 0.32s; }
+
+    main > :nth-child(1) { animation-delay: 0.16s; }
+    main > :nth-child(2) { animation-delay: 0.23s; }
+    main > :nth-child(3) { animation-delay: 0.30s; }
+    main > :nth-child(4) { animation-delay: 0.37s; }
+    main > :nth-child(5) { animation-delay: 0.44s; }
+    main > :nth-child(6) { animation-delay: 0.50s; }
+    main > :nth-child(7) { animation-delay: 0.56s; }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glowDrift {
+      from { transform: translateX(-50%) translateY(0) scale(1); }
+      to   { transform: translateX(-50%) translateY(26px) scale(1.06); }
+    }
+
+    @keyframes blobA {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to   { transform: translate3d(18%, 12%, 0) scale(1.18); }
+    }
+
+    @keyframes blobB {
+      from { transform: translate3d(0, 0, 0) scale(1.08); }
+      to   { transform: translate3d(-16%, -10%, 0) scale(0.92); }
+    }
+
+    @keyframes textFlow {
+      to { background-position: 220% 0; }
+    }
+
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(94, 226, 176, 0.35); }
+      50%      { box-shadow: 0 0 0 5px rgba(94, 226, 176, 0); }
+    }
+
+    @keyframes iconBob {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-3px); }
+    }
+
+    @keyframes lineGrow {
+      from { transform: scaleX(0); opacity: 0.2; }
+      to   { transform: scaleX(1); opacity: 1; }
+    }
+
+    /* layar sedang: beri ruang lebih lega */
+    @media (min-width: 640px) {
+      .shell {
+        padding: 32px 28px 36px;
+        gap: 24px;
+      }
+
+      .menu {
+        gap: 9px;
+        padding: 6px 4px 10px;
+      }
+
+      .menu li {
+        min-width: 168px;
+      }
+
+      .row {
+        min-height: 68px;
+        padding: 11px 13px;
+        gap: 11px;
+      }
+
+      .row-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+      }
+
+      .row-icon svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      .row-text strong {
+        font-size: 13px;
+      }
+
+      .row-text strong .chip {
+        padding: 1px 7px;
+        font-size: 8px;
+      }
+    }
+
+    /* desktop: teks kiri, daftar kanan */
+    @media (min-width: 1100px) {
+      .shell {
+        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        align-items: start;
+        gap: clamp(28px, 3vw, 40px);
+        padding: 64px 36px 40px;
+      }
+
+      .intro {
+        position: sticky;
+        top: 64px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .head {
+        margin-bottom: 36px;
+      }
+
+      .menu {
+        gap: 9px;
+      }
+    }
+
+    /* layar sangat sempit */
+    @media (max-width: 380px) {
+      .shell {
+        padding-left: max(14px, env(safe-area-inset-left));
+        padding-right: max(14px, env(safe-area-inset-right));
+      }
+
+      .head {
+        gap: 10px;
+      }
+
+      .mark {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+      }
+
+      .clock {
+        padding: 6px 8px;
+      }
+
+      .clock .date {
+        font-size: 9.5px;
+      }
+
+      .profile {
+        padding: 14px;
+      }
+
+      .download {
+        gap: 10px;
+        padding: 12px;
+      }
+
+      .menu li {
+        min-width: 146px;
+      }
+
+      .row {
+        min-height: 60px;
+        padding: 9px 10px;
+        gap: 9px;
+      }
+
+      .row-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+      }
+
+      .row-icon svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .menu-support .row {
+        gap: 10px;
+        padding: 10px 12px;
+      }
+
+      .menu-support .row-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .menu-support .row-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .menu-support .chevron {
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="intro">
+      <div class="head">
+        <div class="mark" aria-hidden="true">PZ</div>
+        <div class="head-text">
+          <strong>Panel Zayy</strong>
+          <span>Profil dan aplikasi</span>
+        </div>
+        <div class="clock" id="clock" role="timer" aria-label="Jam dan tanggal sekarang">
+          <span class="time">00:00:00</span>
+          <span class="date">-</span>
+        </div>
+      </div>
+
+      <h1>Semua yang bisa saya <span>bagikan</span>, ada di sini.</h1>
+      <p class="lede">Tentang saya, ditambah aplikasi yang saya buat dan pakai sehari-hari. Tinggal pilih, langsung terbuka di tab baru.</p>
+
+      <div class="about">
+        <p>Panel ini tempat saya menaruh alat yang benar-benar saya pakai: mencatat tabungan kelas, merekap nilai, mengundi nama, melihat kalender hari libur, sampai mengompres foto dan video. Bisa dibuka langsung dari browser, dan Panel Zayy juga tersedia sebagai aplikasi Android.</p>
+        <div class="tags">
+          <span>Dibuat oleh Saya, dibantu AI</span>
+          <span>Bisa dari HP</span>
+          <span>Terbuka untuk semua</span>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span class="foot-left">
+          <span>Panel Utama</span>
+          <span aria-hidden="true">&middot;</span>
+          <button class="foot-link" type="button" data-open-changelog>Changelog</button>
+        </span>
+        <span>1 profil &middot; 5 aplikasi &middot; 1 APK &middot; 2 dukungan</span>
+      </div>
+    </header>
+
+    <main>
+      <a class="profile" href="https://profilezayy.my.id/" target="_blank" rel="noopener noreferrer">
+        <span class="profile-top">
+          <img class="avatar" src="logo-profil.png" alt="" width="44" height="44">
+          <span class="profile-name">
+            <strong>Profil Saya</strong>
+            <span>profilezayy.my.id</span>
+          </span>
+          <span class="badge">Utama</span>
+        </span>
+        <span class="profile-desc">Latar belakang, karya yang sedang saya kerjakan, dan cara menghubungi saya.</span>
+        <span class="profile-foot">
+          <span>Lihat profil</span>
+          <span aria-hidden="true">&nearr;</span>
+        </span>
+      </a>
+
+      <p class="section-label">Download Aplikasi</p>
+
+      <a class="download" href="Panel-Zayy.apk" download="Panel-Zayy.apk" type="application/vnd.android.package-archive">
+        <span class="download-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3.5v11"/>
+            <path d="M7.5 10.5 12 15l4.5-4.5"/>
+            <path d="M4.5 17.5v1.5A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5v-1.5"/>
+          </svg>
+        </span>
+        <span class="download-text">
+          <strong>Panel Zayy</strong>
+          <span>Aplikasi Android (APK)</span>
+        </span>
+        <span class="download-cta">Unduh</span>
+      </a>
+
+      <p class="section-label">Menu Aplikasi</p>
+
+      <nav aria-label="Daftar aplikasi">
+        <ul class="menu">
+          <li>
+            <a class="row row-mint" href="https://tabungankelas.my.id" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 16.5v-8Z"/>
+                  <path d="M3 9h18"/>
+                  <circle cx="16.5" cy="13.5" r="1.1"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Tabungan Kelas <span class="chip">SMK Prama Artha</span></strong>
+                <span>Mencatat setoran dan saldo tabungan siswa</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li>
+            <a class="row row-amber" href="https://rekapchecknilaismkpa.vercel.app" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9L20 9.5v9A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-13Z"/>
+                  <path d="M14 4v6h6"/>
+                  <path d="M8 15l2 2 4-4"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Rekap Check Nilai <span class="chip">SMK Prama Artha</span></strong>
+                <span>Merekap nilai dan memeriksa hasil belajar siswa</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li>
+            <a class="row row-blue" href="https://undian-nama.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 4.5h14A2.5 2.5 0 0 1 21.5 7v10a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 17V7A2.5 2.5 0 0 1 5 4.5Z"/>
+                  <circle cx="8.2" cy="8.7" r="1.2" fill="currentColor" stroke="none"/>
+                  <circle cx="15.8" cy="8.7" r="1.2" fill="currentColor" stroke="none"/>
+                  <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+                  <circle cx="8.2" cy="15.3" r="1.2" fill="currentColor" stroke="none"/>
+                  <circle cx="15.8" cy="15.3" r="1.2" fill="currentColor" stroke="none"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Undian Nama <span class="chip">Public</span></strong>
+                <span>Mengocok nama acak dan membagi kelompok belajar</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li>
+            <a class="row row-violet" href="https://kalender-eta-three.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>
+                  <path d="M3.5 9.5h17"/>
+                  <path d="M8 3.5v3M16 3.5v3"/>
+                  <path d="M8 13.5h2M14 13.5h2M8 17h2"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Kalender <span class="chip">Public</span></strong>
+                <span>Hari libur nasional, cuti bersama, dan hari penting</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+          <li>
+            <a class="row row-pink" href="https://compress-khaki.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M9 4v5H4"/>
+                  <path d="M15 4v5h5"/>
+                  <path d="M9 20v-5H4"/>
+                  <path d="M15 20v-5h5"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Kompres Foto &amp; Video <span class="chip">Public</span></strong>
+                <span>Perkecil ukuran foto dan video langsung di HP</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
+        </ul>
+        <div class="menu-dots" data-menu-dots role="group" aria-label="Pindah halaman daftar aplikasi"></div>
+      </nav>
+
+      <p class="section-label">Dukung Saya</p>
+
+      <nav aria-label="Tautan dukungan">
+        <ul class="menu menu-support">
+          <li>
+            <a class="row row-coral" href="https://ko-fi.com/wibumylife" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 8h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V8Z"/>
+                  <path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16"/>
+                  <path d="M7.5 3.5c0 1 .8 1.4.8 2.3M11 3.5c0 1 .8 1.4.8 2.3"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Ko-fi</strong>
+                <span>Traktir kopi untuk mendukung karya saya</span>
+              </span>
+              <span class="chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 17 17 7"/>
+                  <path d="M9 7h8v8"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="row row-orange" href="https://saweria.co/wibumylife" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 20s-7-4.35-7-9.5A4.5 4.5 0 0 1 12 7.5 4.5 4.5 0 0 1 19 10.5c0 5.15-7 9.5-7 9.5Z"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Saweria</strong>
+                <span>Dukung lewat Saweria, mudah untuk pengguna Indonesia</span>
+              </span>
+              <span class="chevron" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M7 17 17 7"/>
+                  <path d="M9 7h8v8"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+    </main>
+  </div>
+
+  <dialog class="changelog-modal" id="changelog-dialog" aria-labelledby="changelog-title">
+    <div class="modal-head">
+      <span class="changelog-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5"/>
+          <path d="M12 7.5V12l3 2"/>
+        </svg>
+      </span>
+      <span class="changelog-title">
+        <strong id="changelog-title">Riwayat Perubahan</strong>
+        <span>Update terakhir 27 Des 2026</span>
+      </span>
+      <button class="modal-close" type="button" data-close-changelog aria-label="Tutup changelog">&times;</button>
+    </div>
+    <div class="changelog-body">
+      <div class="changelog-group">
+        <h3>27 Des 2026</h3>
+        <ul>
+          <li>Menu Aplikasi jadi kartu horizontal ramping dan nama selalu satu baris.</li>
+          <li>Dukung Saya dirapikan, panah diganti ikon kanan-atas di dalam lingkaran.</li>
+          <li>Perbaikan tampilan responsif di HP dan layar sempit.</li>
+          <li>Changelog dibuka lewat tombol di footer; pop-up dibatasi 3 pembaruan terbaru dan isinya bisa digulir.</li>
+          <li>Scrollbar (seekbar) Menu Aplikasi dihapus, diganti indikator dot halaman di bawah daftar aplikasi.</li>
+        </ul>
+      </div>
+      <div class="changelog-group">
+        <h3>26 Des 2026</h3>
+        <ul>
+          <li>Aplikasi Kompres Foto &amp; Video ditambahkan ke Menu Aplikasi.</li>
+          <li>Jumlah aplikasi di footer menjadi 5 aplikasi.</li>
+        </ul>
+      </div>
+      <div class="changelog-group">
+        <h3>22 Des 2026</h3>
+        <ul>
+          <li>Rilis awal Panel Zayy: profil, daftar aplikasi, APK, dan tautan dukungan.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="changelog-foot">Menampilkan 3 pembaruan terbaru &middot; <a href="CHANGELOG.md" target="_blank" rel="noopener noreferrer">riwayat lengkap</a></p>
+  </dialog>
+
+  <script>
+    (function () {
+      var el = document.getElementById("clock");
+      if (!el) return;
+
+      var HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+      var BULAN = [
+        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
+        "Jul", "Agu", "Sep", "Okt", "Nov", "Des"
+      ];
+
+      function pad(n) {
+        return n < 10 ? "0" + n : String(n);
+      }
+
+      function tick() {
+        var d = new Date();
+        var jam =
+          pad(d.getHours()) +
+          ":" +
+          pad(d.getMinutes()) +
+          '<span class="sec">:' +
+          pad(d.getSeconds()) +
+          "</span>";
+        var tanggal =
+          HARI[d.getDay()] +
+          ", " +
+          d.getDate() +
+          " " +
+          BULAN[d.getMonth()] +
+          " " +
+          d.getFullYear();
+
+        el.innerHTML =
+          '<span class="time">' +
+          jam +
+          '</span><span class="date">' +
+          tanggal +
+          "</span>";
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      function block(e) {
+        e.preventDefault();
+        return false;
+      }
+
+      ["copy", "cut", "contextmenu", "selectstart", "dragstart", "mousedown"].forEach(function (name) {
+        document.addEventListener(name, function (e) {
+          if (name === "mousedown" && e.button !== 2) return;
+          block(e);
+        }, { capture: true, passive: false });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var mod = e.ctrlKey || e.metaKey;
+        var key = (e.key || "").toLowerCase();
+
+        if (mod && ["c", "x", "a", "s", "u", "p"].indexOf(key) !== -1) {
+          e.preventDefault();
+          return false;
+        }
+
+        if (e.key === "F12" || (mod && e.shiftKey && ["i", "j", "c"].indexOf(key) !== -1)) {
+          e.preventDefault();
+          return false;
+        }
+      }, { capture: true });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var menu = document.querySelector(".menu:not(.menu-support)");
+      var dots = document.querySelector("[data-menu-dots]");
+      if (!menu || !dots) return;
+
+      var pages = 0;
+
+      function updateActive() {
+        if (!pages) return;
+        var max = menu.scrollWidth - menu.clientWidth;
+        var ratio = max > 0 ? Math.min(1, Math.max(0, menu.scrollLeft / max)) : 0;
+        var active = Math.round(ratio * (pages - 1));
+        var items = dots.children;
+        for (var i = 0; i < items.length; i++) {
+          var on = i === active;
+          items[i].classList.toggle("is-active", on);
+          if (on) items[i].setAttribute("aria-current", "true");
+          else items[i].removeAttribute("aria-current");
+        }
+      }
+
+      function goToPage(index) {
+        var max = menu.scrollWidth - menu.clientWidth;
+        if (max <= 0 || pages < 2) return;
+        menu.scrollTo({ left: max * (index / (pages - 1)), behavior: "smooth" });
+      }
+
+      function renderDots() {
+        var scrollable = menu.scrollWidth > menu.clientWidth + 2;
+        if (!scrollable) {
+          pages = 0;
+          dots.hidden = true;
+          dots.innerHTML = "";
+          return;
+        }
+
+        var nextPages = Math.max(2, Math.ceil(menu.scrollWidth / menu.clientWidth));
+        if (nextPages !== pages) {
+          pages = nextPages;
+          dots.innerHTML = "";
+          for (var i = 0; i < pages; i++) {
+            var dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "menu-dot";
+            dot.setAttribute("aria-label", "Ke halaman " + (i + 1));
+            (function (index) {
+              dot.addEventListener("click", function () { goToPage(index); });
+            })(i);
+            dots.appendChild(dot);
+          }
+        }
+        dots.hidden = false;
+        updateActive();
+      }
+
+      var raf = 0;
+      menu.addEventListener("scroll", function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          updateActive();
+        });
+      }, { passive: true });
+
+      renderDots();
+      window.addEventListener("resize", renderDots);
+      window.addEventListener("load", renderDots);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var dialog = document.getElementById("changelog-dialog");
+      if (!dialog) return;
+
+      function openDialog() {
+        if (typeof dialog.showModal === "function") {
+          if (!dialog.open) dialog.showModal();
+        } else {
+          dialog.setAttribute("open", "");
+        }
+      }
+
+      function closeDialog() {
+        if (typeof dialog.close === "function") {
+          if (dialog.open) dialog.close();
+        } else {
+          dialog.removeAttribute("open");
+        }
+      }
+
+      document.querySelectorAll("[data-open-changelog]").forEach(function (btn) {
+        btn.addEventListener("click", openDialog);
+      });
+
+      dialog.querySelectorAll("[data-close-changelog]").forEach(function (btn) {
+        btn.addEventListener("click", closeDialog);
+      });
+
+      dialog.addEventListener("click", function (e) {
+        if (e.target === dialog) closeDialog();
+      });
+    })();
+  </script>
+</body>
+</html>
