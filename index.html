@@ -35,6 +35,12 @@
 
     html {
       -webkit-text-size-adjust: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    ::selection {
+      background: rgba(94, 226, 176, 0.28);
+      color: inherit;
     }
 
     body {
@@ -1193,7 +1199,13 @@
       background: var(--surface);
       color: var(--text);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      outline: none;
       overflow: hidden;
+    }
+
+    .changelog-modal:focus,
+    .changelog-modal:focus-visible {
+      outline: none;
     }
 
     .changelog-modal[open] {
@@ -1223,8 +1235,8 @@
       border-radius: 11px;
       display: grid;
       place-items: center;
-      color: var(--blue);
-      background: linear-gradient(145deg, rgba(108, 178, 246, 0.2), rgba(108, 178, 246, 0.06));
+      color: var(--mint);
+      background: linear-gradient(145deg, rgba(94, 226, 176, 0.2), rgba(94, 226, 176, 0.06));
     }
 
     .changelog-icon svg {
@@ -1282,6 +1294,10 @@
       outline: none;
     }
 
+    .modal-close:focus {
+      outline: none;
+    }
+
     .changelog-body {
       flex: 1 1 auto;
       min-height: 0;
@@ -1321,6 +1337,7 @@
     .changelog-foot a:focus-visible {
       text-decoration: underline;
       text-underline-offset: 2px;
+      outline: none;
     }
 
     .changelog-group {
@@ -1380,6 +1397,7 @@
       font: inherit;
       font-weight: 700;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
       transition: opacity 0.2s ease;
     }
 
@@ -1916,6 +1934,7 @@
           <li>Pencarian Menu Aplikasi: bisa ketik untuk memfilter kartu dan pilih langsung dari daftar label aplikasi; tombol Pilih membuka daftar label tanpa perlu mengetik.</li>
           <li>Indikator dot halaman Menu Aplikasi dibatasi maksimal 3 dot.</li>
           <li>Dot halaman aktif kini punya animasi zoom in/out (membesar-mengecil halus) dan dot lain ikut membesar saat disentuh.</li>
+          <li>Warna biru saat Changelog diklik dihilangkan: tap highlight transparan, ikon Changelog kini mint, dan focus ring biru dihapus.</li>
           <li>Menu Aplikasi: kartu dengan keterangan tampil, 4 kartu per layar di layar lebar (2 di HP), bisa digeser ke samping dengan indikator dot halaman.</li>
         </ul>
       </div>
