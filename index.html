@@ -7,7 +7,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="description" content="Panel Utama Zayy: profil, Tabungan Kelas, Rekap Check Nilai, Undian Nama, Kalender, Kompres Foto & Video, Kalkulator, download APK Panel Zayy untuk Android, serta tautan dukungan Ko-fi dan Saweria.">
+  <meta name="description" content="Panel Utama Zayy: profil, Tabungan Kelas, Rekap Check Nilai, Undian Nama, Kalender, Kompres Foto & Video, Kalkulator, Auto Crop, download APK Panel Zayy untuk Android, serta tautan dukungan Ko-fi dan Saweria.">
   <title>Panel Zayy</title>
   <style>
     :root {
@@ -530,6 +530,11 @@
     .row-orange .row-icon {
       color: var(--orange);
       background: linear-gradient(145deg, rgba(255, 169, 77, 0.2), rgba(255, 169, 77, 0.06));
+    }
+
+    .row-orange .chip {
+      color: #ffd0a0;
+      border-color: rgba(255, 169, 77, 0.32);
     }
 
     .row-text {
@@ -1389,7 +1394,7 @@
       <p class="lede">Tentang saya, ditambah aplikasi yang saya buat dan pakai sehari-hari. Tinggal pilih, langsung terbuka di tab baru.</p>
 
       <div class="about">
-        <p>Panel ini tempat saya menaruh alat yang benar-benar saya pakai: mencatat tabungan kelas, merekap nilai, mengundi nama, melihat kalender hari libur, mengompres foto dan video, sampai menghitung dengan kalkulator. Bisa dibuka langsung dari browser, dan Panel Zayy juga tersedia sebagai aplikasi Android.</p>
+        <p>Panel ini tempat saya menaruh alat yang benar-benar saya pakai: mencatat tabungan kelas, merekap nilai, mengundi nama, melihat kalender hari libur, mengompres foto dan video, sampai menghitung dengan kalkulator dan memotong foto otomatis. Bisa dibuka langsung dari browser, dan Panel Zayy juga tersedia sebagai aplikasi Android.</p>
         <div class="tags">
           <span>Dibuat oleh Saya, dibantu AI</span>
           <span>Bisa dari HP</span>
@@ -1403,7 +1408,7 @@
           <span aria-hidden="true">&middot;</span>
           <button class="foot-link" type="button" data-open-changelog>Changelog</button>
         </span>
-        <span>1 profil &middot; 6 aplikasi &middot; 1 APK &middot; 2 dukungan</span>
+        <span>1 profil &middot; 7 aplikasi &middot; 1 APK &middot; 2 dukungan</span>
       </div>
     </header>
 
@@ -1547,6 +1552,21 @@
               <span class="chevron" aria-hidden="true">&rsaquo;</span>
             </a>
           </li>
+          <li>
+            <a class="row row-orange" href="https://autocrop-ivory.vercel.app" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M6.5 2.5v15a2 2 0 0 0 2 2h13"/>
+                  <path d="M2.5 6.5h15a2 2 0 0 1 2 2v13"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>Auto Crop <span class="chip">Public</span></strong>
+                <span>Potong foto otomatis dengan 52 model &amp; bentuk</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
         </ul>
         <div class="menu-dots" data-menu-dots role="group" aria-label="Pindah halaman daftar aplikasi"></div>
       </nav>
@@ -1625,6 +1645,7 @@
           <li>Changelog dibuka lewat tombol di footer; pop-up dibatasi 3 pembaruan terbaru dan isinya bisa digulir.</li>
           <li>Scrollbar (seekbar) Menu Aplikasi dihapus, diganti indikator dot halaman di bawah daftar aplikasi.</li>
           <li>Aplikasi Kalkulator ditambahkan ke Menu Aplikasi; jumlah aplikasi di footer menjadi 6 aplikasi.</li>
+          <li>Aplikasi Auto Crop ditambahkan ke Menu Aplikasi; jumlah aplikasi di footer menjadi 7 aplikasi.</li>
           <li>Menu Aplikasi: kartu dengan keterangan tampil, 4 kartu per layar di layar lebar (2 di HP), bisa digeser ke samping dengan indikator dot halaman.</li>
         </ul>
       </div>
