@@ -887,21 +887,30 @@
       border-radius: 999px;
       background: #2f4450;
       cursor: pointer;
-      transition: width 0.25s ease, background-color 0.25s ease;
+      transform-origin: center;
+      will-change: transform;
+      transition: width 0.25s ease, background-color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .menu-dot:hover {
       background: #4a6675;
+      transform: scale(1.15);
     }
 
     .menu-dot.is-active {
       width: 18px;
       background: var(--mint);
+      animation: dotZoom 1.8s ease-in-out infinite;
     }
 
     .menu-dot:focus-visible {
       outline: 2px solid var(--mint);
       outline-offset: 2px;
+    }
+
+    @keyframes dotZoom {
+      0%, 100% { transform: scale(0.85); }
+      50% { transform: scale(1.2); }
     }
 
     /* dukungan: kembali ke gaya kartu vertikal awal */
@@ -1906,6 +1915,7 @@
           <li>Aplikasi Auto Crop ditambahkan ke Menu Aplikasi; jumlah aplikasi di footer menjadi 7 aplikasi.</li>
           <li>Pencarian Menu Aplikasi: bisa ketik untuk memfilter kartu dan pilih langsung dari daftar label aplikasi; tombol Pilih membuka daftar label tanpa perlu mengetik.</li>
           <li>Indikator dot halaman Menu Aplikasi dibatasi maksimal 3 dot.</li>
+          <li>Dot halaman aktif kini punya animasi zoom in/out (membesar-mengecil halus) dan dot lain ikut membesar saat disentuh.</li>
           <li>Menu Aplikasi: kartu dengan keterangan tampil, 4 kartu per layar di layar lebar (2 di HP), bisa digeser ke samping dengan indikator dot halaman.</li>
         </ul>
       </div>
