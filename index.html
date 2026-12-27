@@ -398,22 +398,36 @@
       animation: lineGrow 0.9s 0.25s both cubic-bezier(0.2, 0.7, 0.2, 1);
     }
 
-    /* daftar aplikasi — grid kartu, 4 per baris di layar cukup lebar */
+    /* daftar aplikasi — carousel kartu, 4 per layar di layar lebar */
     .menu {
       list-style: none;
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: -4px 0 -4px;
+      padding: 6px 0 10px;
+      display: flex;
+      align-items: stretch;
       gap: 8px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 0;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .menu::-webkit-scrollbar {
+      display: none;
     }
 
     .menu li {
+      flex: 0 0 calc((100% - 8px) / 2);
       min-width: 0;
       min-height: 0;
+      scroll-snap-align: start;
     }
 
     .row {
@@ -601,6 +615,46 @@
 
     .chevron {
       display: none;
+    }
+
+    .menu-dots[hidden] {
+      display: none;
+    }
+
+    .menu-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+      min-height: 8px;
+    }
+
+    .menu-dot {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #2f4450;
+      cursor: pointer;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .menu-dot:hover {
+      background: #4a6675;
+    }
+
+    .menu-dot.is-active {
+      width: 18px;
+      background: var(--mint);
+    }
+
+    .menu-dot:focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 2px;
     }
 
     /* dukungan: kembali ke gaya kartu vertikal awal */
@@ -1161,8 +1215,11 @@
       }
 
       .menu {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 8px;
+      }
+
+      .menu li {
+        flex-basis: calc((100% - 24px) / 4);
       }
 
       .row {
@@ -1211,9 +1268,6 @@
         margin-bottom: 36px;
       }
 
-      .menu {
-        gap: 8px;
-      }
     }
 
     /* layar sangat sempit */
@@ -1252,6 +1306,10 @@
 
       .menu {
         gap: 6px;
+      }
+
+      .menu li {
+        flex-basis: calc((100% - 6px) / 2);
       }
 
       .row {
@@ -1490,6 +1548,7 @@
             </a>
           </li>
         </ul>
+        <div class="menu-dots" data-menu-dots role="group" aria-label="Pindah halaman daftar aplikasi"></div>
       </nav>
 
       <p class="section-label">Dukung Saya</p>
@@ -1566,7 +1625,7 @@
           <li>Changelog dibuka lewat tombol di footer; pop-up dibatasi 3 pembaruan terbaru dan isinya bisa digulir.</li>
           <li>Scrollbar (seekbar) Menu Aplikasi dihapus, diganti indikator dot halaman di bawah daftar aplikasi.</li>
           <li>Aplikasi Kalkulator ditambahkan ke Menu Aplikasi; jumlah aplikasi di footer menjadi 6 aplikasi.</li>
-          <li>Menu Aplikasi jadi grid 4 kartu per baris (2 kartu di HP) dan keterangan aplikasi ditampilkan di kartu; dot geser dihapus.</li>
+          <li>Menu Aplikasi: kartu dengan keterangan tampil, 4 kartu per layar di layar lebar (2 di HP), bisa digeser ke samping dengan indikator dot halaman.</li>
         </ul>
       </div>
       <div class="changelog-group">
@@ -1660,6 +1719,93 @@
           return false;
         }
       }, { capture: true });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var menu = document.querySelector(".menu:not(.menu-support)");
+      var dots = document.querySelector("[data-menu-dots]");
+      if (!menu || !dots) return;
+
+      var pages = 0;
+
+      function getLayout() {
+        var items = menu.children;
+        if (!items.length) return null;
+        var gap = parseFloat(window.getComputedStyle(menu).columnGap || window.getComputedStyle(menu).gap) || 0;
+        var step = items[0].offsetWidth + gap;
+        if (step <= 0) return null;
+        var perView = Math.max(1, Math.round((menu.clientWidth + gap) / step));
+        return {
+          items: items,
+          step: step,
+          perView: perView,
+          pages: Math.max(1, Math.ceil(items.length / perView)),
+          max: Math.max(0, menu.scrollWidth - menu.clientWidth)
+        };
+      }
+
+      function updateActive() {
+        var layout = getLayout();
+        if (!layout || layout.pages < 2) return;
+        var active = Math.min(layout.pages - 1, Math.round(menu.scrollLeft / (layout.step * layout.perView)));
+        var nodes = dots.children;
+        for (var i = 0; i < nodes.length; i++) {
+          var on = i === active;
+          nodes[i].classList.toggle("is-active", on);
+          if (on) nodes[i].setAttribute("aria-current", "true");
+          else nodes[i].removeAttribute("aria-current");
+        }
+      }
+
+      function goToPage(index) {
+        var layout = getLayout();
+        if (!layout || layout.pages < 2) return;
+        var left = Math.min(layout.max, index * layout.perView * layout.step);
+        menu.scrollTo({ left: left, behavior: "smooth" });
+      }
+
+      function renderDots() {
+        var layout = getLayout();
+        var scrollable = layout && layout.max > 2 && layout.pages > 1;
+        if (!scrollable) {
+          pages = 0;
+          dots.hidden = true;
+          dots.innerHTML = "";
+          return;
+        }
+
+        if (layout.pages !== pages) {
+          pages = layout.pages;
+          dots.innerHTML = "";
+          for (var i = 0; i < pages; i++) {
+            var dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "menu-dot";
+            dot.setAttribute("aria-label", "Ke halaman " + (i + 1));
+            (function (index) {
+              dot.addEventListener("click", function () { goToPage(index); });
+            })(i);
+            dots.appendChild(dot);
+          }
+        }
+        dots.hidden = false;
+        updateActive();
+      }
+
+      var raf = 0;
+      menu.addEventListener("scroll", function () {
+        if (raf) return;
+        raf = requestAnimationFrame(function () {
+          raf = 0;
+          updateActive();
+        });
+      }, { passive: true });
+
+      renderDots();
+      window.addEventListener("resize", renderDots);
+      window.addEventListener("load", renderDots);
     })();
   </script>
 
