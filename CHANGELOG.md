@@ -12,6 +12,8 @@ Format tanggal: DD MMM YYYY (WIB).
 - Indikator **dot halaman** di bawah Menu Aplikasi (menggantikan pill "geser ↔" dan scrollbar/seekbar yang dihapus): dot aktif memanjang dan menyala mint, bisa diketuk untuk pindah halaman, dan otomatis muncul hanya saat daftar aplikasi memang bisa digeser ke samping.
 
 ### Diubah
+- **Menu Aplikasi** diubah menjadi grid kartu: 4 kartu per baris di layar ≥640px, 2 kartu per baris di HP, tanpa geser horizontal — indikator dot dihapus.
+- Keterangan/deskripsi tiap aplikasi sekarang tampil di dalam kartu (sebelumnya disembunyikan untuk pembaca layar).
 - **Menu Aplikasi** memakai gaya baru: strip kartu horizontal ramping (ikon berwarna di kiri, nama + chip di kanan), lebar kartu menyesuaikan panjang nama, nama aplikasi selalu satu baris, dengan scroll-snap; scrollbar disembunyikan (`scrollbar-width: none`, `::-webkit-scrollbar { display: none }`).
 - Indikator geser di bawah Menu Aplikasi kini berupa deretan **dot** halaman.
 - **Dukung Saya** kembali ke gaya kartu vertikal: ikon 40px dengan latar gradasi coral/oranye, judul 15px, deskripsi 12.5px, chevron `›` diganti ikon panah kanan-atas (↗) dalam lingkaran 30px yang bergerak diagonal saat hover.
