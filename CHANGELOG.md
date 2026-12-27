@@ -7,10 +7,11 @@ Format tanggal: DD MMM YYYY (WIB).
 
 ### Ditambahkan
 - Tombol **Changelog** di footer yang membuka pop-up riwayat perubahan, jadi halaman tetap ringkas dan tidak memanjang ke bawah. Pop-up dibatasi 3 pembaruan terbaru, isi lebih panjang bisa digulir di dalam pop-up, plus tautan ke file ini untuk riwayat lengkap.
-- Indikator pill **"geser ↔"** di label Menu Aplikasi yang otomatis muncul hanya saat daftar aplikasi memang bisa digeser ke samping.
+- Indikator **dot halaman** di bawah Menu Aplikasi (menggantikan pill "geser ↔" dan scrollbar/seekbar yang dihapus): dot aktif memanjang dan menyala mint, bisa diketuk untuk pindah halaman, dan otomatis muncul hanya saat daftar aplikasi memang bisa digeser ke samping.
 
 ### Diubah
-- **Menu Aplikasi** memakai gaya baru: strip kartu horizontal ramping (ikon berwarna di kiri, nama + chip di kanan), lebar kartu menyesuaikan panjang nama, nama aplikasi selalu satu baris, dengan scroll-snap dan scrollbar tipis.
+- **Menu Aplikasi** memakai gaya baru: strip kartu horizontal ramping (ikon berwarna di kiri, nama + chip di kanan), lebar kartu menyesuaikan panjang nama, nama aplikasi selalu satu baris, dengan scroll-snap; scrollbar disembunyikan (`scrollbar-width: none`, `::-webkit-scrollbar { display: none }`).
+- Indikator geser di bawah Menu Aplikasi kini berupa deretan **dot** halaman.
 - **Dukung Saya** kembali ke gaya kartu vertikal: ikon 40px dengan latar gradasi coral/oranye, judul 15px, deskripsi 12.5px, chevron `›` diganti ikon panah kanan-atas (↗) dalam lingkaran 30px yang bergerak diagonal saat hover.
 - Jarak antar bagian dirapatkan (label section, kartu dukungan, footer).
 - Tag di kartu perkenalan dirapatkan agar muat satu baris.
