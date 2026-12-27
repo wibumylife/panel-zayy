@@ -6,6 +6,8 @@ Format tanggal: DD MMM YYYY (WIB).
 ## 27 Des 2026
 
 ### Ditambahkan
+- Aplikasi **Kalkulator** di Menu Aplikasi, mengarah ke https://kalkulator-tawny.vercel.app dengan aksen lime dan chip **Public**.
+- Jumlah aplikasi di footer menjadi **6 aplikasi**; meta description dan paragraf perkenalan menyebut Kalkulator.
 - Tombol **Changelog** di footer yang membuka pop-up riwayat perubahan, jadi halaman tetap ringkas dan tidak memanjang ke bawah. Pop-up dibatasi 3 pembaruan terbaru, isi lebih panjang bisa digulir di dalam pop-up, plus tautan ke file ini untuk riwayat lengkap.
 - Indikator **dot halaman** di bawah Menu Aplikasi (menggantikan pill "geser ↔" dan scrollbar/seekbar yang dihapus): dot aktif memanjang dan menyala mint, bisa diketuk untuk pindah halaman, dan otomatis muncul hanya saat daftar aplikasi memang bisa digeser ke samping.
 
