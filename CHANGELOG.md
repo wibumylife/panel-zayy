@@ -17,6 +17,7 @@ Format tanggal: DD MMM YYYY (WIB).
 - Indikator **dot halaman** di bawah Menu Aplikasi (menggantikan pill "geser ↔" dan scrollbar/seekbar yang dihapus): dot aktif memanjang dan menyala mint, bisa diketuk untuk pindah halaman, dan otomatis muncul hanya saat daftar aplikasi memang bisa digeser ke samping.
 
 ### Diubah
+- Istilah pada kartu profil dan kartu dukungan Ko-fi diganti menjadi **"proyek"** dan **"pembaruan berikutnya"**.
 - **Menu Aplikasi** menjadi carousel kartu yang bisa digeser ke samping: 4 kartu terlihat per layar di ≥640px, 2 kartu di HP, dengan indikator **dot halaman** di bawahnya (bisa diketuk untuk pindah halaman); scrollbar/seekbar tetap disembunyikan.
 - Keterangan/deskripsi tiap aplikasi tampil di dalam kartu (sebelumnya disembunyikan untuk pembaca layar).
 - **Menu Aplikasi** memakai gaya baru: strip kartu horizontal ramping (ikon berwarna di kiri, nama + chip di kanan), lebar kartu menyesuaikan panjang nama, nama aplikasi selalu satu baris, dengan scroll-snap; scrollbar disembunyikan (`scrollbar-width: none`, `::-webkit-scrollbar { display: none }`).
