@@ -6,6 +6,8 @@ Format tanggal: DD MMM YYYY (WIB).
 ## 27 Des 2026
 
 ### Ditambahkan
+- Pencarian **Menu Aplikasi** di atas daftar aplikasi: mengetik akan memfilter kartu aplikasi, dan daftar label/autocomplete bisa dipilih untuk langsung membuka aplikasi (bisa juga lewat keyboard panah + Enter). Tombol **Pilih** di kolom pencarian membuka daftar label aplikasi tanpa perlu mengetik; ada tombol hapus pencarian dan pesan bila tidak ada yang cocok; indikator dot halaman menyesuaikan hasil filter.
+- Indikator **dot halaman** Menu Aplikasi dibatasi maksimal **3 dot**.
 - Aplikasi **Auto Crop** di Menu Aplikasi, mengarah ke https://autocrop-ivory.vercel.app dengan aksen oranye dan chip **Public**.
 - Jumlah aplikasi di footer menjadi **7 aplikasi**; meta description dan paragraf perkenalan menyebut Auto Crop.
 - Aplikasi **Kalkulator** di Menu Aplikasi, mengarah ke https://kalkulator-tawny.vercel.app dengan aksen lime dan chip **Public**.
