@@ -7,7 +7,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <meta name="description" content="Panel Utama Zayy: profil, Tabungan Kelas, Rekap Check Nilai, Undian Nama, Kalender, Kompres Foto & Video, Kalkulator, Auto Crop, download APK Panel Zayy untuk Android, serta tautan dukungan Ko-fi dan Saweria.">
+  <meta name="description" content="Panel Utama Zayy: profil, Tabungan Kelas, Rekap Check Nilai, Undian Nama, Kalender, Kompres Foto & Video, Kalkulator, Auto Crop, SpeedTest, download APK Panel Zayy untuk Android, serta tautan dukungan Ko-fi dan Saweria.">
   <title>Panel Zayy</title>
   <style>
     :root {
@@ -25,6 +25,7 @@
       --coral: #ff7b72;
       --orange: #ffa94d;
       --lime: #a3e635;
+      --cyan: #22d3ee;
     }
 
     *,
@@ -543,6 +544,17 @@
       border-color: rgba(255, 169, 77, 0.32);
     }
 
+    .row-cyan .row-icon {
+      color: var(--cyan);
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.2), rgba(34, 211, 238, 0.06));
+    }
+
+    .row-cyan .chip {
+      color: #a5f3fc;
+      border-color: rgba(34, 211, 238, 0.32);
+      background: rgba(34, 211, 238, 0.09);
+    }
+
     .row-text {
       position: relative;
       flex: 1 1 auto;
@@ -823,6 +835,7 @@
     .app-search-option.row-lime .dot { background: var(--lime); }
     .app-search-option.row-coral .dot { background: var(--coral); }
     .app-search-option.row-orange .dot { background: var(--orange); }
+    .app-search-option.row-cyan .dot { background: var(--cyan); }
 
     .app-search-option .opt-name {
       flex: 1;
@@ -1726,7 +1739,7 @@
       <p class="lede">Tentang saya, ditambah aplikasi yang saya buat dan pakai sehari-hari. Tinggal pilih, langsung terbuka di tab baru.</p>
 
       <div class="about">
-        <p>Panel ini tempat saya menaruh alat yang benar-benar saya pakai: mencatat tabungan kelas, merekap nilai, mengundi nama, melihat kalender hari libur, mengompres foto dan video, sampai menghitung dengan kalkulator dan memotong foto otomatis. Bisa dibuka langsung dari browser, dan Panel Zayy juga tersedia sebagai aplikasi Android.</p>
+        <p>Panel ini tempat saya menaruh alat yang benar-benar saya pakai: mencatat tabungan kelas, merekap nilai, mengundi nama, melihat kalender hari libur, mengompres foto dan video, menghitung dengan kalkulator, memotong foto otomatis, sampai menguji kecepatan internet. Bisa dibuka langsung dari browser, dan Panel Zayy juga tersedia sebagai aplikasi Android.</p>
         <div class="tags">
           <span>Dibuat oleh Saya, dibantu AI</span>
           <span>Bisa dari HP</span>
@@ -1740,7 +1753,7 @@
           <span aria-hidden="true">&middot;</span>
           <button class="foot-link" type="button" data-open-changelog>Changelog</button>
         </span>
-        <span>1 profil &middot; 7 aplikasi &middot; 1 APK &middot; 2 dukungan</span>
+        <span>1 profil &middot; 8 aplikasi &middot; 1 APK &middot; 2 dukungan</span>
       </div>
     </header>
 
@@ -1915,6 +1928,22 @@
               <span class="chevron" aria-hidden="true">&rsaquo;</span>
             </a>
           </li>
+          <li>
+            <a class="row row-cyan" href="https://speedtest-xi.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span class="row-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4.5 17a8.5 8.5 0 1 1 15 0"/>
+                  <path d="M12 13.5 15.8 9"/>
+                  <circle cx="12" cy="14" r="1.6"/>
+                </svg>
+              </span>
+              <span class="row-text">
+                <strong>SpeedTest <span class="chip">Public</span></strong>
+                <span>Tes ping, download, dan upload kecepatan internet</span>
+              </span>
+              <span class="chevron" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </li>
         </ul>
         <div class="menu-dots" data-menu-dots role="group" aria-label="Pindah halaman daftar aplikasi"></div>
       </nav>
@@ -1988,11 +2017,18 @@
       </span>
       <span class="changelog-title">
         <strong id="changelog-title">Riwayat Perubahan</strong>
-        <span>Update terakhir 27 Des 2026</span>
+        <span>Update terakhir 31 Des 2026</span>
       </span>
       <button class="modal-close" type="button" data-close-changelog aria-label="Tutup changelog">&times;</button>
     </div>
     <div class="changelog-body">
+      <div class="changelog-group">
+        <h3>31 Des 2026</h3>
+        <ul>
+          <li>Aplikasi SpeedTest ditambahkan ke Menu Aplikasi; jumlah aplikasi di footer menjadi 8 aplikasi.</li>
+          <li>SpeedTest: tes ping, jitter, download, dan upload lewat server Cloudflare, lengkap dengan grafik real-time, info koneksi, dan riwayat hasil.</li>
+        </ul>
+      </div>
       <div class="changelog-group">
         <h3>27 Des 2026</h3>
         <ul>
@@ -2017,12 +2053,6 @@
         <ul>
           <li>Aplikasi Kompres Foto &amp; Video ditambahkan ke Menu Aplikasi.</li>
           <li>Jumlah aplikasi di footer menjadi 5 aplikasi.</li>
-        </ul>
-      </div>
-      <div class="changelog-group">
-        <h3>22 Des 2026</h3>
-        <ul>
-          <li>Rilis awal Panel Zayy: profil, daftar aplikasi, APK, dan tautan dukungan.</li>
         </ul>
       </div>
     </div>
